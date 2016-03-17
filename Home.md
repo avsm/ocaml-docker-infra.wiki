@@ -14,17 +14,28 @@ Use build hooks for efficient Alpine images
 
 ## Base Images
 
-The base OCaml images install the development tools and a base system compiler that is sufficient to build OPAM.  Not intended to be used directly by users.
+There are several sets of layered images published on the Docker Hub:
+
+* [ocaml/ocaml](https://hub.docker.com/r/ocaml/ocaml/):  The base OCaml images install the development tools and a system OCaml compiler that is sufficient to build OPAM.  These are not intended to be used directly by users since the exact version of the OCaml compiler depends on the distribution involved.
+* [ocaml/opam](https://hub.docker.com/r/ocaml/opam/): The base OPAM images that provide an initialised OPAM environment with a specific version of the OCaml compiler, and a working `opam depext` plugin.
+* [ocaml/dev](https://hub.docker.com/r/ocaml/dev/): Base images that contain a set of precompiled common libraries, such as Lwt, Core and Merlin.
+
+### Using these images
+
+#### Automated testing
+
+Travis CI multidistro.
+
+#### Local development
 
 * `docker pull ocaml/ocaml`
-* See various distros in README. TODO
-* Built by calling dockerfile-ocaml and pushing to ocaml/ocaml-dockerfiles and an autobuild on Docker Hub.
-
-On top of this we build a set of OPAM packages that represent the matrix of supported OPAM versions, OCaml versions and distributions.  This is a much larger matrix with full details in the README TODO.
 
 * `docker pull ocaml/opam`
 
 ### Contributing new base images
+
+* See various distros in README. TODO
+* Built by calling dockerfile-ocaml and pushing to ocaml/ocaml-dockerfiles and an autobuild on Docker Hub.
 
 New images are most welcome.
 
