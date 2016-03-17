@@ -24,11 +24,17 @@ Most users should primarily use the `ocaml/opam` endpoint for development. These
 
 When building Dockerfiles from this image, the [entrypoint](https://docs.docker.com/engine/reference/builder/#entrypoint) to the container runs the command via `opam config exec --`, which ensures that all of the locally installed OPAM libraries and environment variables are set.
 
+See the Docker Hub [README](https://hub.docker.com/r/ocaml/opam/) for the full list of supported distributions and compiler snapshots.
+
 ### Using these images
+
+The Hub images are rebuilt daily from the latest public [OPAM repository](https://github.com/ocaml/opam-repository]. You can therefore use them as the basis for automated testing and local development.
 
 #### Automated testing
 
-You can
+Many continuous integration systems now support Docker containers, and so you can use them to test your software on several distributions.
+
+##### Travis CI
 
 #### Local development
 
