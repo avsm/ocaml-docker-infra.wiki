@@ -2,11 +2,15 @@
 
 ## TL;DR for OPAM use
 
-### Build a development image
+- Base image for Debian available via `ocaml/opam`.  Use it in a Dockerfile via `FROM ocaml/opam` or directly via `docker run -it ocaml/opam` to get an interactive shell with OPAM initialised.
+- The images all contain an `opam` user with the default remote as `/home/opam/opam-repository`.  You can merge extra commits in there and run `opam update` (e.g. to test PRs).
+- See this [travis.yml](https://github.com/avsm/ocaml-dockerfile/blob/master/.travis.yml) for an example of how to do multi-distro testing.
+- Look at [opam install docker-infra](https://github.com/avsm/ocaml-docker-infra) for CLI commands that generate Dockerfiles for your projects.
 
-Can use `dockerfile-gen` to easily build.
+## Building a development image
 
-`docker run ocaml/opam opam depext -ui foo`
+* The [ocaml-dockerfile](https://github.com/avsm/ocaml-dockerfile) repository has a DSL to generate your own Dockerfiles programmatically.
+* The [ocaml-docker-infra](https://github.com/avsm/ocaml-docker-infra) repository has CLI commands that generate Dockerfiles for your projects for common tasks such as building PRs from GitHub.
 
 ### Docker Cloud
 
