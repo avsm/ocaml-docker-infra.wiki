@@ -28,7 +28,7 @@ See the Docker Hub [README](https://hub.docker.com/r/ocaml/opam/) for the full l
 
 ### Using these images
 
-The Hub images are rebuilt daily from the latest public [OPAM repository](https://github.com/ocaml/opam-repository]. You can therefore use them as the basis for automated testing and local development.
+The Hub images are rebuilt daily from the latest public [OPAM repository](https://github.com/ocaml/opam-repository). You can therefore use them as the basis for automated testing and local development.
 
 #### Automated testing
 
