@@ -20,11 +20,15 @@ There are several sets of layered images published on the Docker Hub:
 * [ocaml/opam](https://hub.docker.com/r/ocaml/opam/): The base OPAM images that provide an initialised OPAM environment with a specific version of the OCaml compiler, and a working `opam depext` plugin.
 * [ocaml/dev](https://hub.docker.com/r/ocaml/dev/): Base images that contain a set of precompiled common libraries, such as Lwt, Core and Merlin.
 
+Most users should primarily use the `ocaml/opam` endpoint for development. These images all have multiple Docker tags associated with them, each of which represents a combination of the distribution and OCaml version.  For example, `docker pull ocaml/opam:alpine-3.3_ocaml-4.02.3` will obtain the latest Alpine Linux and OCaml 4.02.3 image.
+
+When building Dockerfiles from this image, the [entrypoint](https://docs.docker.com/engine/reference/builder/#entrypoint) to the container runs the command via `opam config exec --`, which ensures that all of the locally installed OPAM libraries and environment variables are set.
+
 ### Using these images
 
 #### Automated testing
 
-Travis CI multidistro.
+You can
 
 #### Local development
 
