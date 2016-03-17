@@ -36,11 +36,22 @@ Many continuous integration systems now support Docker containers, and so you ca
 
 ##### Travis CI
 
-#### Local development
+The [ocaml/ocaml-ci-scripts](https://github.com/ocaml/ocaml-ci-scripts) contains shell scripts and documentation about how to activate Travis builds.
 
-* `docker pull ocaml/ocaml`
+Inside there is support for multi-distro builds as well; see this example in [OCaml-Dockerfile](https://github.com/avsm/ocaml-dockerfile/blob/master/.travis.yml) for an example of how to use it in Travis to build the same package on Debian, Ubuntu, CentOS, Fedora, Alpine and other Linux variants.
 
-* `docker pull ocaml/opam`
+##### Local CI
+
+If you install Docker on your laptop, you can also run the _same_ tests offline as well as via online CI.  This is useful to test things quickly before pushing them to GitHub.
+
+##### On-prem CI
+
+If you want to run the containers on your own servers, then some additional services can be brought up to provide the support:
+
+- *[ocaml/opam-archive](https://hub.docker.com/r/ocaml/opam-archive)* provides a web service running on port 8081 that serves the latest snapshot of the OPAM repository (including all the source code).
+- *[avsm/opam-solver-proxy](https://hub.docker.com/r/avsm/opam-solver-proxy)* provides a remote Aspcud solver service.  This is necessary for those distributions that do not natively package Aspcud.
+
+Both of these can be run inside a [Docker Compose](https://docs.docker.com/compose/) file, or via the [Docker Cloud](http://cloud.docker.com) service.  For example, a public version of both runs at [opam-archive.f763175e.svc.dockerapp.io:8081] for the archive and [http://solver.opam-remote.8fa3b6b3.svc.dockerapp.io:8080] for the solver (both load balanced across 5 virtual machines for high availability and load balancing)
 
 ### Contributing new base images
 
